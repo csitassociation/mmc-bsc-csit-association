@@ -1,184 +1,186 @@
 "use client";
 
 import Link from "next/link";
-import Current from "../../assets/080081-1.jpg";
 import Image from "next/image";
-import Bhaskar from "../../assets/tenure080081/Bhaskar.png";
-import Dipesh from "../../assets/tenure080081/Dipesh.png";
-import Abhishek from "../../assets/tenure080081/Abhishek.png";
-import Pukar from "../../assets/tenure080081/Pukar.png";
-import Prabidhi from "../../assets/tenure080081/Prabidhi.png";
-import Rachana from "../../assets/tenure080081/Rachana.jpg";
-import Alaka from "../../assets/tenure080081/Alaka.png";
-import Jigyasha from "../../assets/tenure080081/Jigyasha.jpg";
-import Kobin from "../../assets/tenure080081/Kobin.png";
-import Diksha from "../../assets/tenure080081/Dikshya.png";
-import Yogen from "../../assets/tenure080081/Yogen.png";
-import Samrat from "../../assets/tenure080081/Samrat.png";
-import Hridayadev from "../../assets/tenure080081/Hridayadev.png";
-import Aloj from "../../assets/tenure080081/Aloj.png";
-import Saugat from "../../assets/tenure080081/Saugat.png";
-import Neeraj from "../../assets/tenure080081/Neeraj.png";
-import Samisha from "../../assets/tenure080081/Samisha.png";
+import Hridayadev from "./../../assets/tenure082083/Hridayadev.png";
 
 import { useState } from "react";
 
 export default function Page() {
   const team = [
     // {
-    //     id: 1,
-    //     name: 'Bhaskar Rijal',
-    //     designation: 'President',
-    //     image: Bhaskar,
-    //     batch: '077',
-    //     email: 'mail@bhaskarrijal.me',
-    //     phone: '9862775192',
+    //   id: 1,
+    //   name: "Hridaya Dev Dhungana",
+    //   designation: "President",
+    //   image: Hridayadev,
+    //   batch: "079",
+    //   email: "hridayadev.dhungana@gmail.com",
+    //   phone: "9814914027",
     // },
     {
       id: 2,
-      name: "Dipesh Khatiwada",
+      name: "Rupesh Bista",
       designation: "Vice President",
-      image: Dipesh,
-      batch: "076",
-      email: "deepeshkhatiwada0@gmail.com",
-      phone: "9814007282",
+      image: Hridayadev,
+      batch: "080",
+      email: "rupeshbista373@gmail.com",
+      phone: "9819077260",
     },
     {
       id: 3,
-      name: "Pukar Bajgain",
+      name: "Samisha Yonghang",
       designation: "Secretary",
-      image: Pukar,
-      batch: "077",
-      email: "mail@pukarbajgai.info.np",
-      phone: "9762233944",
+      image: Hridayadev,
+      batch: "079",
+      email: "samishayonghang@gmail.com",
+      phone: "9767771434",
     },
     {
       id: 4,
-      name: "Abhishek Tiwari",
-      designation: "Secretary",
-      image: Abhishek,
-      batch: "078",
-      email: "me@mrabhyasi.com",
-      phone: "9842105110",
+      name: "Binayak Karki",
+      designation: "Vice Secretary",
+      image: Hridayadev,
+      batch: "080",
+      email: "binayak.csitmmc@gmail.com",
+      phone: "9746861925",
     },
     {
       id: 5,
-      name: "Prabidhi Pokharel",
+      name: "Yatra Niroula",
       designation: "Treasurer",
-      image: Prabidhi,
+      image: Hridayadev,
+      batch: "081",
+      email: "yatraniiroula07@gmail.com",
+      phone: "9746879490",
+    },
+    {
+      id: 6,
+      name: "Ankit Khanal",
+      designation: "Executive Member",
+      image: Hridayadev,
+      batch: "079",
+      email: "akhanal749@gmail.com",
+      phone: "9825972663",
+    },
+    {
+      id: 7,
+      name: "Kishor Parajuli",
+      designation: "Executive Member",
+      image: Hridayadev,
+      batch: "079",
+      email: "kishorparajuli205@gmail.com",
+      phone: "9813280319",
+    },
+    {
+      id: 8,
+      name: "Nishan Gautam",
+      designation: "Executive Member",
+      image: Hridayadev,
+      batch: "079",
+      email: "nxhettry2003@gmail.com",
+      phone: "9746879862",
+    },
+    {
+      id: 9,
+      name: "Prabidhi Pokharel",
+      designation: "Executive Member",
+      image: Hridayadev,
       batch: "079",
       email: "aatrayaprabidhi@gmail.com",
       phone: "9844839710",
     },
     {
-      id: 6,
-      name: "Alaka Dahal",
-      designation: "Executive Member",
-      image: Alaka,
-      batch: "077",
-      email: "me@alakadahal.me",
-      phone: "9842071021",
-    },
-    {
-      id: 7,
-      name: "Rachana Shrestha",
-      designation: "Executive Member",
-      image: Rachana,
-      batch: "077",
-      email: "rachnastha912@gmail.com",
-      phone: "9825963078",
-    },
-    {
-      id: 8,
-      name: "Jigyasha Dahal",
-      designation: "Executive Member",
-      image: Jigyasha,
-      batch: "078",
-      email: "Jigyashadahal@gmail.com",
-      phone: "9814918360",
-    },
-    {
-      id: 9,
-      name: "Kobin Neupane",
-      designation: "Executive Member",
-      image: Kobin,
-      batch: "078",
-      email: "kobinneupane@gmail.com",
-      phone: "9842071600",
-    },
-    {
       id: 10,
-      name: "Diksha Pradhan",
-      designation: "Executive Member",
-      image: Diksha,
-      batch: "078",
-      email: "pradhandiksha2004@gmail.com",
-      phone: "9807967832",
-    },
-    {
-      id: 11,
-      name: "Yogen Shrestha",
-      designation: "Executive Member",
-      image: Yogen,
-      batch: "078",
-      email: "yogenstha520@gmail.com",
-      phone: "9815074927",
-    },
-    {
-      id: 12,
-      name: "Samrat Paudel",
-      designation: "Executive Member",
-      image: Samrat,
-      batch: "076",
-      email: "aatreyasamrat@gmail.com",
-      phone: "9810479122",
-    },
-    {
-      id: 13,
-      name: "Hridayadev Dhungana",
+      name: "Richa Adhikari",
       designation: "Executive Member",
       image: Hridayadev,
       batch: "079",
-      email: "hridayadev.dhungana@gmail.com",
-      phone: "9867992408",
+      email: "richaadhikari452@gmail.com",
+      phone: "9826931187",
+    },
+    {
+      id: 11,
+      name: "Sujan Puri",
+      designation: "Executive Member",
+      image: Hridayadev,
+      batch: "079",
+      email: "sujanpuri9800@gmail.com",
+      phone: "9800978101",
+    },
+    {
+      id: 12,
+      name: "Vishal Sharma",
+      designation: "Executive Member",
+      image: Hridayadev,
+      batch: "079",
+      email: "shavirs404@gmail.com",
+      phone: "9807976751",
+    },
+    {
+      id: 13,
+      name: "Aalok Sapkota",
+      designation: "Executive Member",
+      image: Hridayadev,
+      batch: "080",
+      email: "aaloksapkota1592@gmail.com",
+      phone: "9801441582",
     },
     {
       id: 14,
-      name: "Aloj Oli",
+      name: "Anup Dhimal",
       designation: "Executive Member",
-      image: Aloj,
-      batch: "076",
-      email: "aloj2056@gmail.com",
-      phone: "9804986162",
+      image: Hridayadev,
+      batch: "080",
+      email: "anupdhimal1432@gmail.com",
+      phone: "9805165371",
     },
     {
       id: 15,
-      name: "Saugat Gautam",
+      name: "Roshan Adhikari",
       designation: "Executive Member",
-      image: Saugat,
-      batch: "076",
-      email: "saugat.gautam2002@gmail.com",
-      phone: "9817992291",
+      image: Hridayadev,
+      batch: "080",
+      email: "adhikariroshun@gmail.com",
+      phone: "974-863189",
     },
     {
       id: 16,
-      name: "Neeraj Gautam",
+      name: "Suvechchha Nepal",
       designation: "Executive Member",
-      image: Neeraj,
-      batch: "079",
-      email: "reaperneeraj@gmail.com",
-      phone: "9816971691",
+      image: Hridayadev,
+      batch: "080",
+      email: "subeyy77@gmail.com",
+      phone: "9702468284",
     },
     {
       id: 17,
-      name: "Samisha Yonghang",
+      name: "Abinash Oli",
       designation: "Executive Member",
-      image: Samisha,
-      batch: "079",
-      email: "sameshayonghang151@gmail.com",
-      phone: "9841192708",
+      image: Hridayadev,
+      batch: "081",
+      email: "abinasholi09@gmail.com",
+      phone: "9763524822",
+    },
+    {
+      id: 18,
+      name: "Anish Prasai",
+      designation: "Executive Member",
+      image: Hridayadev,
+      batch: "081",
+      email: "prasaidavid64@gmail.com",
+      phone: "9746225425",
+    },
+    {
+      id: 19,
+      name: "Swikar Poudyal",
+      designation: "Executive Member",
+      image: Hridayadev,
+      batch: "081",
+      email: "sweekarpoudyal@gmail.com",
+      phone: "9701667087",
     },
   ];
+
   const tenure080081 = [
     {
       id: 1,
@@ -520,30 +522,30 @@ export default function Page() {
         <div className="flex flex-col justify-center w-full mb-16">
           <h2 className="my-16 text-3xl font-bold leading-none tracking-tight text-gray-900 uppercase font-oswald md:text-3xl">
             <span className="text-primary">
-              Executive Committee 2080/081 (023/024)
+              Executive Committee 082/083 (025/026)
             </span>
           </h2>
           {/* <Image src={Current} alt="MMC Logo" width={1000} height={1000} placeholder="blur" className="w-auto h-auto rounded-lg" /> */}
           <div className="flex flex-col p-4 mb-5 border rounded-lg">
             <Image
-              src={Bhaskar}
-              alt={"Bhaskar Rijal"}
+              src={Hridayadev}
+              alt={"Hridayadev Dhungana"}
               width={100}
               height={100}
-              className="w-auto h-auto mx-auto mb-4 rounded-full"
+              className="object-cover w-32 h-32 mx-auto mb-4 rounded-full"
             />
             <div className="text-center">
               <h2 className="mb-2 text-lg font-bold text-gray-900 capitalize">
-                {"Bhaskar Rijal"}
+                {"Hridayadev Dhungana"}
               </h2>
               <p className="mb-2 text-sm text-gray-600">President</p>
-              <p className="mb-2 text-sm text-gray-600">Batch 077</p>
+              <p className="mb-2 text-sm text-gray-600">Batch 079</p>
               <p>
                 <a
                   href={`mailto:mail@bhaskarrijal.me`}
                   className="mb-2 text-sm text-gray-600 underline hover:text-primary"
                 >
-                  mail@bhaskarrijal.me
+                  hridayadev.dhungana@gmail.com
                 </a>
               </p>
               <p>
@@ -551,7 +553,7 @@ export default function Page() {
                   href={`tel:9862775192`}
                   className="mb-2 text-sm text-gray-600 underline hover:text-primary"
                 >
-                  9862775192
+                  9814914027
                 </a>
               </p>
             </div>
