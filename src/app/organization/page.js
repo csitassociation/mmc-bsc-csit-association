@@ -3,6 +3,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import Hridayadev from "./../../assets/tenure082083/Hridayadev.png";
+import Yatra from "./../../assets/tenure082083/Yatra.jpg";
+import Rupesh from "./../../assets/tenure082083/Rupesh.jpg";
+import Kishor from "./../../assets/tenure082083/Kishor.jpg";
+import Anup from "./../../assets/tenure082083/Anup.jpg";
+import Abhinash from "./../../assets/tenure082083/Abhinash.jpg";
+import Anish from "./../../assets/tenure082083/Anish.jpg";
+import Swikar from "./../../assets/tenure082083/Swikar.jpg";
 
 import { useState } from "react";
 
@@ -21,7 +28,7 @@ export default function Page() {
       id: 2,
       name: "Rupesh Bista",
       designation: "Vice President",
-      image: Hridayadev,
+      image: Rupesh,
       batch: "080",
       email: "rupeshbista373@gmail.com",
       phone: "9819077260",
@@ -48,7 +55,7 @@ export default function Page() {
       id: 5,
       name: "Yatra Niroula",
       designation: "Treasurer",
-      image: Hridayadev,
+      image: Yatra,
       batch: "081",
       email: "yatraniiroula07@gmail.com",
       phone: "9746879490",
@@ -66,7 +73,7 @@ export default function Page() {
       id: 7,
       name: "Kishor Parajuli",
       designation: "Executive Member",
-      image: Hridayadev,
+      image: Kishor,
       batch: "079",
       email: "kishorparajuli205@gmail.com",
       phone: "9813280319",
@@ -129,7 +136,7 @@ export default function Page() {
       id: 14,
       name: "Anup Dhimal",
       designation: "Executive Member",
-      image: Hridayadev,
+      image: Anup,
       batch: "080",
       email: "anupdhimal1432@gmail.com",
       phone: "9805165371",
@@ -156,7 +163,7 @@ export default function Page() {
       id: 17,
       name: "Abinash Oli",
       designation: "Executive Member",
-      image: Hridayadev,
+      image: Abhinash,
       batch: "081",
       email: "abinasholi09@gmail.com",
       phone: "9763524822",
@@ -165,7 +172,7 @@ export default function Page() {
       id: 18,
       name: "Anish Prasai",
       designation: "Executive Member",
-      image: Hridayadev,
+      image: Anish,
       batch: "081",
       email: "prasaidavid64@gmail.com",
       phone: "9746225425",
@@ -174,7 +181,7 @@ export default function Page() {
       id: 19,
       name: "Swikar Poudyal",
       designation: "Executive Member",
-      image: Hridayadev,
+      image: Swikar,
       batch: "081",
       email: "sweekarpoudyal@gmail.com",
       phone: "9701667087",
