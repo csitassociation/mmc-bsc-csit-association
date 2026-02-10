@@ -1,6 +1,4 @@
-import Image from "next/image";
 import Link from "next/link";
-import Nodata from "../../assets/illustrations/nodata.svg";
 
 export default function Page() {
   return (
