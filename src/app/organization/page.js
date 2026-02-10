@@ -44,7 +44,7 @@ export default function Page() {
       id: 3,
       name: "Samisha Yonghang",
       designation: "Secretary",
-      image: fallback,  
+      image: fallback,
       batch: "079",
       email: "samishayonghang@gmail.com",
       phone: "9767771434",
