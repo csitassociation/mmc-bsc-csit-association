@@ -10,6 +10,13 @@ import Anup from "./../../assets/tenure082083/Anup.jpg";
 import Abhinash from "./../../assets/tenure082083/Abhinash.jpg";
 import Anish from "./../../assets/tenure082083/Anish.jpg";
 import Swikar from "./../../assets/tenure082083/Swikar.jpg";
+import Ankit from "./../../assets/tenure082083/ankit.webp";
+import Binayak from "./../../assets/tenure082083/binayak.jpg";
+import fallback from "./../../assets/tenure082083/fallback.png";
+import Nishan from "./../../assets/tenure082083/nishjan.jpg";
+import Prabidhi from "./../../assets/tenure082083/prabidhi.jpg";
+import Richa from "./../../assets/tenure082083/richa.jpg";
+import Sujan from "./../../assets/tenure082083/sujan.jpeg";
 
 import { useState } from "react";
 
@@ -37,7 +44,7 @@ export default function Page() {
       id: 3,
       name: "Samisha Yonghang",
       designation: "Secretary",
-      image: Hridayadev,
+      image: fallback,  
       batch: "079",
       email: "samishayonghang@gmail.com",
       phone: "9767771434",
@@ -46,7 +53,7 @@ export default function Page() {
       id: 4,
       name: "Binayak Karki",
       designation: "Vice Secretary",
-      image: Hridayadev,
+      image: Binayak,
       batch: "080",
       email: "binayak.csitmmc@gmail.com",
       phone: "9746861925",
@@ -64,7 +71,7 @@ export default function Page() {
       id: 6,
       name: "Ankit Khanal",
       designation: "Executive Member",
-      image: Hridayadev,
+      image: Ankit,
       batch: "079",
       email: "akhanal749@gmail.com",
       phone: "9825972663",
@@ -82,7 +89,7 @@ export default function Page() {
       id: 8,
       name: "Nishan Gautam",
       designation: "Executive Member",
-      image: Hridayadev,
+      image: Nishan,
       batch: "079",
       email: "nxhettry2003@gmail.com",
       phone: "9746879862",
@@ -91,7 +98,7 @@ export default function Page() {
       id: 9,
       name: "Prabidhi Pokharel",
       designation: "Executive Member",
-      image: Hridayadev,
+      image: Prabidhi,
       batch: "079",
       email: "aatrayaprabidhi@gmail.com",
       phone: "9844839710",
@@ -100,7 +107,7 @@ export default function Page() {
       id: 10,
       name: "Richa Adhikari",
       designation: "Executive Member",
-      image: Hridayadev,
+      image: Richa,
       batch: "079",
       email: "richaadhikari452@gmail.com",
       phone: "9826931187",
@@ -109,7 +116,7 @@ export default function Page() {
       id: 11,
       name: "Sujan Puri",
       designation: "Executive Member",
-      image: Hridayadev,
+      image: Sujan,
       batch: "079",
       email: "sujanpuri9800@gmail.com",
       phone: "9800978101",
@@ -118,7 +125,7 @@ export default function Page() {
       id: 12,
       name: "Vishal Sharma",
       designation: "Executive Member",
-      image: Hridayadev,
+      image: fallback,
       batch: "079",
       email: "shavirs404@gmail.com",
       phone: "9807976751",
@@ -127,7 +134,7 @@ export default function Page() {
       id: 13,
       name: "Aalok Sapkota",
       designation: "Executive Member",
-      image: Hridayadev,
+      image: fallback,
       batch: "080",
       email: "aaloksapkota1592@gmail.com",
       phone: "9801441582",
@@ -145,7 +152,7 @@ export default function Page() {
       id: 15,
       name: "Roshan Adhikari",
       designation: "Executive Member",
-      image: Hridayadev,
+      image: fallback,
       batch: "080",
       email: "adhikariroshun@gmail.com",
       phone: "974-863189",
@@ -154,7 +161,7 @@ export default function Page() {
       id: 16,
       name: "Suvechchha Nepal",
       designation: "Executive Member",
-      image: Hridayadev,
+      image: fallback,
       batch: "080",
       email: "subeyy77@gmail.com",
       phone: "9702468284",
