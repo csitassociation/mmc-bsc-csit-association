@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { BoardDiagram } from "../art";
+import { getContent } from "@/lib/api";
+import { rich } from "@/lib/rich";
 
-const keywords = ["Workshops", "Hackathons", "IT Audit", "CSRD", "Seminars", "Clubs", "Mentorship", "Coding Contests", "Community"];
-
-export default function Hero() {
+export default async function Hero() {
+  const c = await getContent();
+  const keywords = c("home.hero.marquee").split(",").map((k) => k.trim()).filter(Boolean);
   return (
     <section className="relative overflow-hidden -mt-[77px] pt-[77px]">
       <div className="absolute inset-0 blueprint" aria-hidden="true" />
@@ -11,15 +13,10 @@ export default function Hero() {
       <div className="relative grid items-center gap-12 pt-16 pb-20 container-x md:pt-24 md:pb-28 lg:grid-cols-[1fr_1.15fr]">
         <div>
           <h1 className="font-serif text-[13vw] leading-[.95] tracking-tighter fade-in-up delay-100 sm:text-7xl">
-            Learn fast.
-            <br />
-            Build often.
-            <br />
-            <em className="text-leaf">Lead together.</em>
+            {rich(c("home.hero.title"))}
           </h1>
           <p className="max-w-xl mt-8 text-lg leading-relaxed fade-in-up delay-200 text-ink/70">
-            MMC - B.Sc. CSIT Association is the independent student governing body of B.Sc. CSIT at
-            Mechi Multiple Campus: the community, resources and opportunities that carry you from first semester to career.
+            {c("home.hero.text")}
           </p>
           <div className="flex flex-wrap items-center gap-6 mt-10 fade-in-up delay-300">
             <Link href="/organization" className="join-btn join-btn--solid">Meet the committee</Link>

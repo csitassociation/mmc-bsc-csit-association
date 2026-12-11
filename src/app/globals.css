@@ -1,4 +1,11 @@
 @tailwind base;
+
+/* Samarkan (Titivillus Foundry, shareware: see public/fonts/samarkan/README.TXT). Footer wordmark only. */
+@font-face {
+  font-family: Samarkan;
+  src: url("/fonts/samarkan/SAMAN___.TTF") format("truetype");
+  font-display: swap;
+}
 @tailwind components;
 @tailwind utilities;
 

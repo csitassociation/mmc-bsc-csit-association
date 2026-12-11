@@ -1,7 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import { getContent } from "@/lib/api";
+import { rich } from "@/lib/rich";
 
-export default function Page() {
+export default async function Page() {
+  const c = await getContent();
   return (
     <section className="relative overflow-hidden">
       <div className="absolute inset-0 blueprint" aria-hidden="true" />
@@ -11,7 +14,7 @@ export default function Page() {
           Thank <em className="text-leaf">you!</em>
         </h1>
         <p className="mt-6 text-lg fade-in-up delay-200 text-ink/65">
-          Your application has been submitted successfully. We will get back to you soon.
+          {rich(c("clubs.thanks.text"))}
         </p>
         <Link href="/clubs" className="mt-10 join-btn fade-in-up delay-300">Back to clubs</Link>
       </div>

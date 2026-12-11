@@ -1,23 +1,18 @@
-"use client";
-
-import FormfacadeEmbed from "@formfacade/embed-react";
-import { useRouter } from "next/navigation";
 import { PageHeader } from "../../components/ui";
+import ClubForm from "./form";
+import { getContent } from "@/lib/api";
+import { rich } from "@/lib/rich";
 
-export default function Page() {
-  const router = useRouter();
-
+export default async function Page() {
+  const c = await getContent();
   return (
     <>
       <PageHeader title="Club application" crumb="Clubs / Apply">
-        Tell us which club you&apos;d like to join. We&apos;ll get back to you soon.
+        {rich(c("clubs.apply.intro"))}
       </PageHeader>
       <section className="py-16 container-x">
-        <div className="p-4 border border-ink/10 bg-white/70 md:p-8">
-          <FormfacadeEmbed
-            formFacadeURL="https://formfacade.com/include/100505887961654228177/form/1FAIpQLSf_VvVvYthmVvlP5tCSJlZawbcSBxBOJSlGa8iXW8a74DaBpQ/classic.js/?div=ff-compose"
-            onSubmitForm={() => router.push("/clubs/apply/thank-you")}
-          />
+        <div data-reveal className="p-4 border border-ink/10 bg-white/70 md:p-8">
+          <ClubForm />
         </div>
       </section>
     </>

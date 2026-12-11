@@ -1,13 +1,16 @@
 import { PageHeader } from "../components/ui";
+import { getContent } from "@/lib/api";
+import { rich } from "@/lib/rich";
 
-export default function Page() {
+export default async function Page() {
+  const c = await getContent();
   return (
     <>
       <PageHeader title="T-shirt application" crumb="T-shirt">
-        Apply for the departmental T-shirt of B.Sc. CSIT at Mechi Multiple Campus.
+        {rich(c("tshirt.intro"))}
       </PageHeader>
       <section className="py-16 container-x">
-        <div className="overflow-hidden border border-ink/10 bg-white h-[calc(100vh-200px)]">
+        <div data-reveal className="overflow-hidden border border-ink/10 bg-white h-[calc(100vh-200px)]">
           <iframe src="https://forms.gle/ree2sa2T7t53XWeD7" title="T-shirt application form" className="w-full h-full">
             Loading…
           </iframe>

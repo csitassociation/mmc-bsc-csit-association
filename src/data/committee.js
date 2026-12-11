@@ -1,3 +1,4 @@
+// Offline fallback for the CMS (used when the API is unreachable). The live data is in PostgreSQL.
 // Tenure 083/084: photos cropped from the official committee poster.
 import binayak from "@/assets/tenure083084/binayak.jpg";
 import yatra from "@/assets/tenure083084/yatra.jpg";
@@ -32,7 +33,7 @@ import Prabidhi from "@/assets/tenure082083/prabidhi.jpg";
 import Richa from "@/assets/tenure082083/richa.jpg";
 import Sujan from "@/assets/tenure082083/sujan.jpeg";
 
-export const currentTenure = {
+const currentTenure = {
   label: "083/084",
   ad: "026/027",
   leaders: [
@@ -56,7 +57,7 @@ export const currentTenure = {
   ].map((m) => ({ ...m, role: "Executive" })),
 };
 
-export const pastTenure = {
+const pastTenure = {
   label: "082/083",
   ad: "025/026",
   members: [
@@ -82,7 +83,7 @@ export const pastTenure = {
   ],
 };
 
-export const archive = [
+const archive = [
   {
     label: "080/081",
     ad: "023/024",
@@ -147,4 +148,26 @@ export const archive = [
       ["Udaya Ram Sharma", "Executive", "077"],
     ],
   },
+];
+
+// Same shape as GET /api/tenures.
+export const fallbackTenures = [
+  {
+    ...currentTenure,
+    is_current: true,
+    members: [
+      ...currentTenure.leaders.map((m) => ({ ...m, is_leader: true })),
+      ...currentTenure.executives.map((m) => ({ ...m, is_leader: false })),
+    ],
+  },
+  {
+    ...pastTenure,
+    is_current: false,
+    members: pastTenure.members.map((m) => ({ ...m, image: m.image === fallback ? null : m.image, is_leader: m.role !== "Executive" })),
+  },
+  ...archive.map((t) => ({
+    ...t,
+    is_current: false,
+    members: t.members.map(([name, role, batch]) => ({ name, role, batch, image: null, is_leader: role !== "Executive" })),
+  })),
 ];

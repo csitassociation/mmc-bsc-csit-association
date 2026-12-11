@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PageHeader } from "../components/ui";
+import { getContent } from "@/lib/api";
+import { rich } from "@/lib/rich";
 
 const clubs = [
   { title: "Software Club", image: "/assets/clubs/4.png" },
@@ -10,12 +12,12 @@ const clubs = [
   { title: "Sports Club", image: "/assets/clubs/8.png" },
 ];
 
-export default function Page() {
+export default async function Page() {
+  const content = await getContent();
   return (
     <>
       <PageHeader title="Clubs">
-        Student clubs formed under joint administration with the Department of B.Sc. CSIT, a platform to
-        explore your interests and grow your skills, run by students under faculty guidance.
+        {rich(content("clubs.intro"))}
       </PageHeader>
 
       <section className="py-20 container-x md:py-28">

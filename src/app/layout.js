@@ -5,6 +5,8 @@ import NextTopLoader from 'nextjs-toploader'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Reveal from './components/Reveal'
+import NotOnAdmin from './components/NotOnAdmin'
+import { getLinks } from '@/lib/api'
 import { InkDefs } from './components/art'
 
 const sans = Inter({ subsets: ['latin'], variable: '--font-sans' })
@@ -21,7 +23,8 @@ export const metadata = {
     description: 'Independent Student Governing Body of B.Sc. CSIT at Mechi Multiple Campus.',
 }
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+    const links = await getLinks()
     return (
         <html lang="en" className={`${sans.variable} ${serif.variable} ${hand.variable}`} suppressHydrationWarning>
             <head>
@@ -35,9 +38,9 @@ export default function RootLayout({ children }) {
             <body className="font-sans antialiased">
                 <InkDefs />
                 <NextTopLoader color="#06721C" showSpinner={false} />
-                <Header />
+                <NotOnAdmin><Header links={links.header} /></NotOnAdmin>
                 <main>{children}</main>
-                <Footer />
+                <NotOnAdmin><Footer links={links} /></NotOnAdmin>
                 <Reveal />
             </body>
         </html>
