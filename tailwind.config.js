@@ -1,23 +1,20 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
+  content: ['./src/**/*.{js,jsx,mdx}'],
   theme: {
     extend: {
+      // Tailwind 3.3 lacks these steps; they are used as /15 and /65 modifiers.
+      opacity: { 15: '0.15', 65: '0.65' },
       colors: {
-        'primary': '#06721C',
-        'blue-600': '#C5B555',
+        ink: '#0B3D1A',
+        leaf: '#06721C',
+        paper: '#E4E6E0',
       },
       fontFamily: {
-        'oswald': ['Oswald', 'sans-serif'],
-      },
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-conic':
-          'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
+        pixel: ['"Pixelify Sans"', 'ui-monospace', 'monospace'],
+        hand: ['var(--font-hand)', 'cursive'],
       },
     },
   },

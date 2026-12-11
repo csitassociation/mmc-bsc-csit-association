@@ -7,6 +7,6 @@ export default function Layout({ children }) {
 }
 
 export const metadata = {
-    title: 'Organization - MMC BSc. CSIT Association',
-    description: 'Historical organizational structure of MMC - BSc. CSIT Association.',
+    title: 'Organization - MMC - B.Sc. CSIT Association',
+    description: 'Historical organizational structure of MMC - B.Sc. CSIT Association.',
 }
