@@ -15,6 +15,7 @@ module.exports = {
         serif: ['var(--font-serif)', 'Georgia', 'serif'],
         pixel: ['"Pixelify Sans"', 'ui-monospace', 'monospace'],
         hand: ['var(--font-hand)', 'cursive'],
+        samarkan: ['Samarkan', 'var(--font-serif)', 'serif'],
       },
     },
   },

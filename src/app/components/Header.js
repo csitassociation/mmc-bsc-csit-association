@@ -6,14 +6,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "../../assets/logo.png";
 
-const menuItems = [
-  { name: "Home", link: "/" },
-  { name: "Organization", link: "/organization" },
-  { name: "Clubs", link: "/clubs" },
-  { name: "Contact", link: "/contact" },
-];
-
-export default function Header() {
+export default function Header({ links }) {
+  const menuItems = links.map((l) => ({ name: l.label, link: l.url, external: l.new_tab }));
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
@@ -47,10 +41,10 @@ export default function Header() {
         <div className="items-center hidden gap-8 lg:flex">
           {menuItems.map((item) => (
             <Link
-              key={item.name}
+              key={item.name + item.link}
               href={item.link}
               target={item.external ? "_blank" : undefined}
-              aria-current={pathname === item.link ? "page" : undefined}
+              aria-current={pathname === item.link || (item.link !== "/" && pathname.startsWith(item.link + "/")) ? "page" : undefined}
               className="text-sm nav-link text-ink/80 hover:text-ink"
             >
               {item.name}
@@ -76,7 +70,7 @@ export default function Header() {
       >
         <ul className="min-h-0 container-x">
           {menuItems.map((item, i) => (
-            <li key={item.name} className="border-t border-ink/10">
+            <li key={item.name + item.link} className="border-t border-ink/10">
               <Link
                 href={item.link}
                 target={item.external ? "_blank" : undefined}

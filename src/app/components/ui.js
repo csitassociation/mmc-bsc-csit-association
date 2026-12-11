@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import noPhoto from "@/assets/tenure082083/fallback.png";
 
 export function PageHeader({ title, crumb, children }) {
   return (
@@ -34,11 +35,11 @@ export function MemberCard({ member, delay = 0, sizes = "(min-width: 1024px) 22v
     <figure data-reveal style={{ "--d": `${delay}ms` }} className="group">
       <div className="relative overflow-hidden border aspect-square border-ink/15 bg-white/40">
         <Image
-          src={member.image}
+          src={member.image || noPhoto}
           alt={member.name}
           fill
           sizes={sizes}
-          placeholder="blur"
+          placeholder={typeof (member.image || noPhoto) === "object" ? "blur" : "empty"}
           className="object-cover transition duration-700 ease-out grayscale-[35%] group-hover:scale-105 group-hover:grayscale-0"
         />
         <div className="absolute inset-0 transition duration-500 opacity-0 bg-gradient-to-t from-ink/50 to-transparent group-hover:opacity-100" />

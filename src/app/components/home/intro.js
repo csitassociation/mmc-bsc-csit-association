@@ -1,33 +1,21 @@
 import Image from "next/image";
 import Group from "../../../assets/081082.jpeg";
 import { SectionHeading } from "../ui";
-import { currentTenure } from "@/data/committee";
+import { getCommittee, getContent } from "@/lib/api";
+import { lines, paragraphs, rich } from "@/lib/rich";
 
-const stats = [
-  { value: "2021", label: "Founded" },
-  { value: String(currentTenure.leaders.length + currentTenure.executives.length), label: "Executive members" },
-  { value: "5", label: "Student clubs" },
-  { value: "1", label: "R&D centre (CSRD)" },
-];
+export default async function Intro() {
+  const [c, { current }] = await Promise.all([getContent(), getCommittee()]);
+  const stats = lines(c("home.stats").replace("{members}", String(current?.members.length ?? 0)));
 
-export default function Intro() {
   return (
     <section className="py-24 md:py-32">
       <div className="container-x">
-        <SectionHeading title={<>A community built <em>by</em> students, <em className="text-leaf">for</em> students.</>} />
+        <SectionHeading title={rich(c("home.about.title"))} />
 
         <div className="grid items-start gap-12 lg:grid-cols-2">
           <div data-reveal className="space-y-6 text-lg leading-relaxed text-ink/75">
-            <p>
-              The MMC - B.Sc. CSIT Association is dedicated to the development and advancement of B.Sc. CSIT
-              students. Our mission is to provide a supportive and inclusive community that nurtures growth,
-              fosters collaboration, and promotes excellence in computer science and IT education.
-            </p>
-            <p>
-              We organize workshops, seminars, and guest lectures; run coding competitions, hackathons and
-              projects; and facilitate industry connections, internships, and mentorship for real job-market
-              readiness. We curate resources and celebrate outstanding achievements through awards and scholarships.
-            </p>
+            {paragraphs(c("home.about.text")).map((p, i) => <p key={i}>{rich(p)}</p>)}
           </div>
 
           <div data-reveal style={{ "--d": "150ms" }} className="relative">
@@ -43,10 +31,10 @@ export default function Intro() {
         </div>
 
         <dl className="grid grid-cols-2 mt-20 border-t md:grid-cols-4 border-ink/10">
-          {stats.map((s, i) => (
-            <div key={s.label} data-reveal style={{ "--d": `${i * 100}ms` }} className="pt-8 pr-6">
-              <dt className="eyebrow">{s.label}</dt>
-              <dd className="mt-2 font-serif text-5xl md:text-6xl">{s.value}</dd>
+          {stats.map(([value, label = ""], i) => (
+            <div key={i} data-reveal style={{ "--d": `${i * 100}ms` }} className="pt-8 pr-6">
+              <dt className="eyebrow">{label}</dt>
+              <dd className="mt-2 font-serif text-5xl md:text-6xl">{value}</dd>
             </div>
           ))}
         </dl>

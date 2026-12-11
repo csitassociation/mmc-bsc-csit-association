@@ -1,17 +1,23 @@
 // The "no CSS" version: hand-written HTML in browser default styles, served
 // outside the app layout so Tailwind never touches it. Same data as the styled site.
 import logo from "@/assets/logo.png";
-import { currentTenure } from "@/data/committee";
+import noPhoto from "@/assets/tenure082083/fallback.png";
+import { getCommittee, getContent } from "@/lib/api";
+import { paragraphs, telHref } from "@/lib/rich";
+
+// CMS text is admin-written: escape it, and drop the *accent* / _italic_ markup.
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`);
+const txt = (s) => esc(String(s ?? "").replace(/[*_]/g, "")).replace(/\n/g, "<br>");
 
 const rows = (members) =>
   members
-    .map(
-      (m) =>
-        `<tr><td><img src="${m.image.src}" width="64" height="64" alt="${m.name}"></td><td>${m.name}</td><td>${m.role}</td></tr>`
-    )
+    .map((m) => {
+      const src = typeof m.image === "string" ? m.image : (m.image || noPhoto).src;
+      return `<tr><td><img src="${esc(src)}" width="64" height="64" alt="${esc(m.name)}"></td><td>${esc(m.name)}</td><td>${esc(m.role)}</td></tr>`;
+    })
     .join("");
 
-const html = () => `<!DOCTYPE html>
+const html = (c, { current, leaders, executives }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -31,29 +37,23 @@ const html = () => `<!DOCTYPE html>
 <header>
   <img src="${logo.src}" width="110" alt="MMC - B.Sc. CSIT Association logo">
   <h1>MMC - B.Sc. CSIT Association</h1>
-  <p>Independent Student Governing Body of B.Sc. CSIT at Mechi Multiple Campus.</p>
-  <p>Workshops · Hackathons · IT Audit · CSRD · Clubs · Mentorship</p>
+  <p>${txt(c("site.tagline"))}</p>
+  <p>${c("home.hero.marquee").split(",").map((k) => esc(k.trim())).join(" · ")}</p>
   <hr>
 </header>
 
 <section>
   <h2>About Us</h2>
-  <p style="max-width: 800px; margin: 0 auto; text-align: justify;">
-    The MMC - B.Sc. CSIT Association is dedicated to the development and advancement of B.Sc. CSIT students.
-    Our mission is to provide a supportive and inclusive community that nurtures growth, fosters collaboration,
-    and promotes excellence in computer science and IT education.<br><br>
-    We organize workshops, seminars, and guest lectures; run coding competitions, hackathons and projects; and
-    facilitate industry connections, internships, and mentorship programs. Learn fast. Build often. Ship what matters.
-  </p>
+  <div style="max-width: 800px; margin: 0 auto; text-align: justify;">
+    ${paragraphs(c("home.about.text")).map((p) => `<p>${txt(p)}</p>`).join("")}
+  </div>
 </section>
 
 <section>
   <h2>Core Values</h2>
   <div style="display: inline-block; text-align: left; border: 1px solid #000; padding: 10px;">
     <ul>
-      <li><b>Community</b>: every member welcomed, valued, and encouraged to thrive.</li>
-      <li><b>Collaboration</b>: teamwork and knowledge-sharing. Together, we achieve more.</li>
-      <li><b>Innovation</b>: competitions, hackathons and projects that push boundaries.</li>
+      ${[1, 2, 3].map((i) => `<li><b>${txt(c(`home.values.${i}.title`))}</b>: ${txt(c(`home.values.${i}.text`))}</li>`).join("")}
     </ul>
   </div>
 </section>
@@ -61,12 +61,12 @@ const html = () => `<!DOCTYPE html>
 <hr>
 
 <section>
-  <h2>Executive Committee ${currentTenure.label}</h2>
+  <h2>Executive Committee ${esc(current?.label)}</h2>
   <table border="1" cellpadding="6" align="center">
     <tr><th>Photo</th><th>Name</th><th>Designation</th></tr>
-    ${rows(currentTenure.leaders)}
+    ${rows(leaders)}
   </table>
-  <p>+ ${currentTenure.executives.length} executive members. <a href="/organization">See the full committee and past tenures</a></p>
+  <p>+ ${executives.length} executive members. <a href="/organization">See the full committee and past tenures</a> · <a href="/events">Events</a> · <a href="/gallery">Gallery</a></p>
 </section>
 
 <hr>
@@ -87,14 +87,14 @@ const html = () => `<!DOCTYPE html>
   <h2>Membership</h2>
   <table border="1" cellpadding="6" align="center">
     <tr><th></th><th>General</th><th>Executive</th></tr>
-    <tr><td><b>Eligibility</b></td><td>Being a student of B.Sc. CSIT at MMC (automatic).</td><td>Application during the Annual General Meeting.</td></tr>
+    <tr><td><b>Eligibility</b></td><td>${txt(c("home.membership.general.eligibility"))}</td><td>${txt(c("home.membership.executive.eligibility"))}</td></tr>
     <tr><td><b>Benefits</b></td><td>Workshops, resources, competitions, hackathons.</td><td>Leadership positions, event planning, industry networking.</td></tr>
   </table>
 </section>
 
 <section>
   <h2>Contact Us</h2>
-  <form action="mailto:mmcbsccsitassociation@gmail.com" method="post" enctype="text/plain">
+  <form action="mailto:${esc(c("contact.inbox_email"))}" method="post" enctype="text/plain">
     <fieldset style="display: inline-block; text-align: left;">
       <legend>Contact Form</legend>
       <table>
@@ -105,12 +105,12 @@ const html = () => `<!DOCTYPE html>
       </table>
     </fieldset>
   </form>
-  <p>Mechi Multiple Campus, Jhapa 57200, Koshi, Nepal · <a href="tel:+9779841192708">+977 984-1192708</a> · <a href="mailto:mail@csitassociation.org">mail@csitassociation.org</a></p>
+  <p>${esc(c("contact.address"))} · <a href="${esc(telHref(c("contact.phone")))}">${esc(c("contact.phone"))}</a> · <a href="mailto:${esc(c("contact.email"))}">${esc(c("contact.email"))}</a></p>
 </section>
 
 <footer>
   <hr>
-  <p><a href="/">Full site</a> | <a href="/organization">Organization</a> | <a href="/clubs">Clubs</a> | <a href="/admission">Admission</a> | <a href="https://www.facebook.com/mmcbsccsitassociation">Facebook</a></p>
+  <p><a href="/">Full site</a> | <a href="/organization">Organization</a> | <a href="/clubs">Clubs</a> | <a href="/admission">Admission</a> | <a href="${esc(c("contact.facebook"))}">Facebook</a></p>
   <p>&copy; ${new Date().getFullYear()} MMC - B.Sc. CSIT Association. Developed at CSRD.</p>
 </footer>
 
@@ -162,6 +162,7 @@ const html = () => `<!DOCTYPE html>
 </body>
 </html>`;
 
-export function GET() {
-  return new Response(html(), { headers: { "content-type": "text/html; charset=utf-8" } });
+export async function GET() {
+  const [c, committee] = await Promise.all([getContent(), getCommittee()]);
+  return new Response(html(c, committee), { headers: { "content-type": "text/html; charset=utf-8" } });
 }
