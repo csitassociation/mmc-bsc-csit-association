@@ -1,32 +1,33 @@
-import Activities from "./components/home/activities"
 import Hero from "./components/home/hero"
 import Intro from "./components/home/intro"
-import Membership from "./components/home/membership"
 import { Values } from "./components/home/values"
+import Committee from "./components/home/committee"
+import Activities from "./components/home/activities"
+import Membership from "./components/home/membership"
+import { Mission } from "./components/home/drawings"
 
 export default function Home() {
     return (
         <>
             <Hero />
             <Intro />
+            <Mission />
             <Values />
-            <Membership />
+            <Committee />
             <Activities />
+            <Membership />
         </>
     )
 }
 
 export const metadata = {
-    title: 'Home - MMC BSc. CSIT Association',
+    title: 'Home - MMC - B.Sc. CSIT Association',
     description: 'Independent Student Governing Body of B.Sc. CSIT at Mechi Multiple Campus.',
-    image: '/og-image.png',
     openGraph: {
         type: 'website',
         locale: 'en_IE',
-        title: 'Home - MMC BSc. CSIT Association',
+        title: 'Home - MMC - B.Sc. CSIT Association',
         description: 'Independent Student Governing Body of B.Sc. CSIT at Mechi Multiple Campus.',
-        images: [
-            '/og-image.png',
-        ],
+        images: ['/og-image.png'],
     },
 }

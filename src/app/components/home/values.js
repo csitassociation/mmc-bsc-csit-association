@@ -1,40 +1,45 @@
-import Community from '../../../assets/illustrations/community.svg';
-import Collaboration from '../../../assets/illustrations/collab.svg';
-import Innovation from '../../../assets/illustrations/innovation.svg';
-import Image from 'next/image';
+import { CollaborationArt, CommunityArt, InnovationArt } from "../art";
+import { SectionHeading } from "../ui";
+
+const values = [
+  {
+    title: "Community",
+    Art: CommunityArt,
+    text: "A strong, inclusive community of B.Sc. CSIT students where every member feels welcomed, valued, and encouraged to thrive.",
+  },
+  {
+    title: "Collaboration",
+    Art: CollaborationArt,
+    text: "Teamwork, cooperation and knowledge-sharing are at the heart of everything we do. Together, we achieve more.",
+  },
+  {
+    title: "Innovation",
+    Art: InnovationArt,
+    text: "Through competitions, hackathons and projects we push members to explore new ideas and the boundaries of technology.",
+  },
+];
 
 export function Values() {
-    return (
-        <>
-            <section className="py-8">
-                <div className="container max-w-screen-xl mx-auto space-y-5">
-                    <h2 className="text-2xl font-medium uppercase font-oswald text-primary">Core Values</h2>
-
-                    <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-                        <div className="p-6 bg-white border border-gray-300 rounded-lg">
-                            <h3 className="mb-4 text-xl font-semibold">Community</h3>
-                            <Image src={Community} alt="Community" width={200} height={200} className="w-auto h-64 py-5" />
-                            <p className="text-sm text-left text-gray-600">
-                                We believe in fostering a strong and inclusive community of B.Sc. CSIT students. Together, we create a supportive environment where every member feels welcomed, valued, and encouraged to thrive.
-                            </p>
-                        </div>
-                        <div className="p-6 bg-white border border-gray-300 rounded-lg">
-                            <h3 className="mb-4 text-xl font-semibold">Collaboration</h3>
-                            <Image src={Collaboration} alt="Community" width={200} height={200} className="w-auto h-64 py-5" />
-                            <p className="text-sm text-left text-gray-600">
-                                Collaboration lies at the heart of our association. We encourage teamwork, cooperation, and knowledge-sharing among members, recognizing that together, we can achieve more.
-                            </p>
-                        </div>
-                        <div className="p-6 bg-white border border-gray-300 rounded-lg">
-                            <h3 className="mb-4 text-xl font-semibold">Innovation</h3>
-                            <Image src={Innovation} alt="Community" width={200} height={200} className="w-auto h-64 py-5" />
-                            <p className="text-sm text-left text-gray-600">
-                                We embrace innovation and creativity as drivers of progress. Through coding competitions, hackathons, and projects, we encourage members to explore new ideas and push the boundaries of technology.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </>
-    )
+  return (
+    <section className="py-24 border-t md:py-32 bg-white/40 border-ink/10">
+      <div className="container-x">
+        <SectionHeading title={<>What we <em>stand</em> for.</>} />
+        <div className="grid gap-6 md:grid-cols-3">
+          {values.map(({ title, Art, text }, i) => (
+            <article
+              key={title}
+              data-reveal
+              style={{ "--d": `${i * 120}ms` }}
+              className="relative p-8 transition duration-500 border group border-ink/10 bg-paper hover:-translate-y-2 hover:border-ink/25 hover:shadow-2xl hover:shadow-ink/10"
+            >
+              <span className="absolute text-sm font-pixel top-6 right-8 text-ink/30">0{i + 1}</span>
+              <Art className="w-full h-48 mb-6" delay={i * 150} />
+              <h3 className="font-serif text-3xl">{title}</h3>
+              <p className="mt-4 leading-relaxed text-ink/65">{text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
