@@ -37,7 +37,7 @@ export default async function RootLayout({ children }) {
             </head>
             <body className="font-sans antialiased">
                 <InkDefs />
-                <NextTopLoader color="#06721C" showSpinner={false} />
+                <NextTopLoader color="#06721C" height={4} showSpinner={false} shadow="0 0 10px #06721C,0 0 5px #06721C" />
                 <NotOnAdmin><Header links={links.header} /></NotOnAdmin>
                 <main>{children}</main>
                 <NotOnAdmin><Footer links={links} /></NotOnAdmin>
