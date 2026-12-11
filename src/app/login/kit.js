@@ -49,7 +49,7 @@ export const POSITIONS = [
   ["executive_member", "Executive Member"],
   ["general_member", "General Member"],
 ];
-export const positionName = (u) => (u.kind === "teacher" ? "Teacher" : u.kind === "system" ? "System account" : POSITIONS.find(([k]) => k === u.position)?.[1] ?? "General Member");
+export const positionName = (u) => (u.kind === "teacher" ? "Teacher" : POSITIONS.find(([k]) => k === u.position)?.[1] ?? "General Member");
 
 // ------------------------------------------------------------------ actions + toast
 
