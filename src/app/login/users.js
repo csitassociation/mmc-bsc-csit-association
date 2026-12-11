@@ -187,8 +187,8 @@ function UserForm({ user, onSaved, onPassword, onDeleted }) {
       )}
 
       <p className="text-xs leading-relaxed text-ink/55">
-        <b>President</b>: superadmin, everything. <b>Vice President</b>, <b>Secretary</b>: notices, events, gallery, review blogs.{" "}
-        <b>Treasurer</b>, <b>Executive Member</b>: events, gallery, review blogs. <b>General Members</b> and <b>teachers</b>: write blog posts for review.
+        <b>President</b>: superadmin, everything. <b>Vice President</b>, <b>Secretary</b>: notices, committee, events, gallery, review blogs.{" "}
+        <b>Treasurer</b>, <b>Executive Member</b>: committee, events, gallery, review blogs. <b>General Members</b> and <b>teachers</b>: write blog posts for review.
       </p>
 
       {!isNew && (

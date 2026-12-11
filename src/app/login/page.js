@@ -48,7 +48,7 @@ const sections = [
   {
     group: "Organization",
     items: [
-      { id: "committee", name: "Committee", icon: "bi-people", component: Committee, perm: "site", hint: "Tenures and their members. The current tenure is shown on the site." },
+      { id: "committee", name: "Committee", icon: "bi-people", component: Committee, perm: "committee", hint: "Tenures and their members. The current tenure is shown on the site." },
       { id: "users", name: "Users", icon: "bi-person-badge", component: Users, perm: "users", hint: "Accounts for students and teachers. Committee positions decide what each person can do." },
     ],
   },
