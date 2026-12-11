@@ -32,7 +32,7 @@ export default async function Page({ params }) {
   if (!p) notFound();
 
   const name = p.full_name || p.username;
-  const role = p.kind === "teacher" ? "Teacher" : p.kind === "system" ? "Association" : POSITION[p.position] ?? "Member";
+  const role = p.kind === "teacher" ? "Teacher" : POSITION[p.position] ?? "Member";
   const details = [
     [null, role],
     p.batch && ["bi-mortarboard", `Batch ${p.batch}`],

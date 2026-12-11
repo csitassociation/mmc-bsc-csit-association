@@ -121,26 +121,17 @@ export default function Users() {
 function UserForm({ user, onSaved, onPassword, onDeleted }) {
   const run = useRun();
   const me = useMe();
-  const [form, setForm] = useState({ ...blank, ...user, email: user.email ?? "", phone: user.phone ?? "", batch: user.batch ?? "", position: user.position ?? "general_member", password: "" });
+  const [form, setForm] = useState({ ...blank, ...user, email: user.email ?? "", phone: user.phone ?? "", batch: user.batch ?? "", bio: user.bio ?? "", position: user.position ?? "general_member", password: "" });
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value }));
   const isNew = !user.id;
   const isSelf = user.id === me.id;
 
-  if (user.kind === "system") {
-    return (
-      <div className={`${card} p-6 text-sm text-ink/65`}>
-        <p className="font-serif text-2xl text-ink">{user.username}</p>
-        <p className="mt-2">A system account with every permission, made with <code>python -m app.cli create-superadmin</code>. Manage it from the command line.</p>
-      </div>
-    );
-  }
-
   const submit = (e) => {
     e.preventDefault();
-    const { password, ...rest } = form;
-    const body = { ...rest, position: form.kind === "teacher" ? null : form.position };
+    const body = { ...form, password: form.password || null, position: form.kind === "teacher" ? null : form.position };
+    if (!isNew && isSelf && body.password && !confirm("Changing your own password signs you out. Continue?")) return;
     run(async () => {
-      if (isNew) await onSaved(await api("/api/users", { method: "POST", body: { ...body, password: password || null } }));
+      if (isNew) await onSaved(await api("/api/users", { method: "POST", body }));
       else { await api(`/api/users/${user.id}`, { method: "PUT", body }); await onSaved(); }
     }, isNew ? "User created." : "User saved.");
   };
@@ -185,17 +176,19 @@ function UserForm({ user, onSaved, onPassword, onDeleted }) {
             </select>
           </label>
         )}
-        {isNew && (
-          <label className={label}>
-            Password <span className="font-normal text-ink/40">· leave empty to generate one</span>
-            <input type="text" value={form.password} onChange={set("password")} minLength={10} autoComplete="new-password" className={`mt-1 ${input}`} />
-          </label>
-        )}
+        <label className={label}>
+          {isNew ? "Password" : "New password"} <span className="font-normal text-ink/40">· {isNew ? "leave empty to generate one" : "leave empty to keep the current one"}</span>
+          <input type="text" value={form.password} onChange={set("password")} minLength={10} autoComplete="new-password" className={`mt-1 ${input}`} />
+        </label>
       </div>
 
+      {!isNew && (
+        <label className={`block ${label}`}>Bio<textarea value={form.bio} onChange={set("bio")} maxLength={400} rows={3} className={`mt-1 ${input}`} /></label>
+      )}
+
       <p className="text-xs leading-relaxed text-ink/55">
-        <b>President</b>: superadmin, everything. <b>Vice President</b>, <b>Secretary</b>: notices, events, gallery, review blogs.{" "}
-        <b>Treasurer</b>, <b>Executive Member</b>: events, gallery, review blogs. <b>General Members</b> and <b>teachers</b>: write blog posts for review.
+        <b>President</b>: superadmin, everything. <b>Vice President</b>, <b>Secretary</b>: notices, committee, events, gallery, review blogs.{" "}
+        <b>Treasurer</b>, <b>Executive Member</b>: committee, events, gallery, review blogs. <b>General Members</b> and <b>teachers</b>: write blog posts for review.
       </p>
 
       {!isNew && (
